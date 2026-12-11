@@ -1,0 +1,2 @@
+# ilkodev
+Üniversite ilk ödev
