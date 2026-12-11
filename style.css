@@ -8,6 +8,8 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
     font-family: "Roboto", Arial, sans-serif;
     color: #1f2933;
     background: linear-gradient(135deg, #d9f0ee, #f8e4e1);
@@ -52,10 +54,13 @@ body {
 
 main {
     min-height: 100vh;
-    display: flex;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 420px));
     align-items: center;
-    justify-content: flex-start;
-    padding: 100px 24px 40px;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 64px);
+    padding: clamp(120px, 12vh, 150px) clamp(24px, 5vw, 72px) 40px;
     background-color: rgba(255, 255, 255, 0.16);
 }
 
@@ -80,7 +85,7 @@ main {
 }
 
 #hakkimda {
-    width: min(420px, 100%);
+    width: 100%;
     aspect-ratio: 1;
     padding: 36px;
     text-align: left;
@@ -111,16 +116,13 @@ main {
 }
 
 .sol-saglik-figuru {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 900;
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 24px;
-    width: min(420px, 100%);
+    width: 100%;
     aspect-ratio: 1;
     padding: 36px;
     background-color: rgba(255, 255, 255, 0.88);
@@ -174,11 +176,11 @@ main {
     }
 
     .site-title h1 {
-        font-size: 1.35rem;
+        font-size: 1.2rem;
     }
 
     .site-title h2 {
-        font-size: 0.85rem;
+        font-size: 0.7rem;
     }
 
     .menu-horizontal {
@@ -192,13 +194,61 @@ main {
     }
 
     main {
-        padding-top: 180px;
-        justify-content: flex-start;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 170px 16px 32px;
     }
 
     #hakkimda {
         width: 100%;
         padding: 24px;
+    }
+
+    .sol-saglik-figuru {
+        width: 100%;
+        padding: 24px;
+    }
+
+    .kalp-isareti {
+        font-size: clamp(5rem, 28vw, 8rem);
+    }
+
+    .saglik-isareti {
+        font-size: clamp(4.5rem, 24vw, 7rem);
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        top: 8px;
+        right: 8px;
+        padding: 6px;
+    }
+
+    .site-title {
+        top: 12px;
+        left: 12px;
+    }
+
+    .menu a {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+    }
+
+    main {
+        padding-top: 150px;
+    }
+
+    #hakkimda,
+    .sol-saglik-figuru {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kalp-isareti,
+    .sol-saglik-figuru {
+        animation: none;
     }
 }
 
