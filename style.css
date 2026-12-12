@@ -22,6 +22,7 @@ body {
     z-index: 1000;
     padding: 10px;
     background-color: rgba(12, 92, 92, 0.18);
+    border-bottom: 2px solid rgba(12, 92, 92, 0.55);
     border-radius: 18px;
 }
 
@@ -69,6 +70,27 @@ main {
     top: 24px;
     left: 24px;
     z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(12, 92, 92, 0.55);
+}
+
+.profil-resmi {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    object-position: center top;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(31, 41, 51, 0.18);
+}
+
+.site-title-yazi {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .site-title h1 {
@@ -131,26 +153,58 @@ main {
     animation: saglikFiguruHareketi 3s ease-in-out infinite;
 }
 
-.kalp-isareti {
-    color: #d7263d;
-    font-size: clamp(7rem, 14vw, 11rem);
-    line-height: 1;
-    animation: kalpAtisi 1s ease-in-out infinite;
+.stetoskop-isareti {
+    width: clamp(90px, 18vw, 150px);
+    height: auto;
+    fill: none;
+    stroke: #0c5c5c;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.saglik-isareti {
+.sizinleyiz-yazisi {
+    flex-basis: 100%;
     color: #0c5c5c;
-    font-size: clamp(6rem, 12vw, 9rem);
-    line-height: 1;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+.kalp-atis-cizgisi {
+    width: clamp(180px, 35vw, 280px);
+    height: auto;
+    fill: none;
+    stroke: #d7263d;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: kalpAtisi 1.2s ease-in-out infinite;
+}
+
+.tekerlekli-sandalye-isareti,
+.koruyucu-kalkan-isareti {
+    width: clamp(80px, 16vw, 130px);
+    height: auto;
+    fill: none;
+    stroke: #0c5c5c;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.koruyucu-kalkan-isareti {
+    stroke: #7a9999;
 }
 
 @keyframes kalpAtisi {
     0%,
     100% {
-        transform: scale(1);
+        opacity: 0.65;
     }
     50% {
-        transform: scale(1.25);
+        opacity: 1;
     }
 }
 
@@ -161,6 +215,26 @@ main {
     }
     50% {
         transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 900px) {
+    .site-title {
+        position: static;
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 150px 24px 32px;
+    }
+
+    #hakkimda,
+    .sol-saglik-figuru {
+        width: 100%;
+        aspect-ratio: auto;
     }
 }
 
@@ -184,7 +258,9 @@ main {
     }
 
     .menu-horizontal {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 4px;
     }
 
@@ -209,12 +285,17 @@ main {
         padding: 24px;
     }
 
-    .kalp-isareti {
-        font-size: clamp(5rem, 28vw, 8rem);
+    .stetoskop-isareti {
+        width: clamp(72px, 24vw, 120px);
     }
 
-    .saglik-isareti {
-        font-size: clamp(4.5rem, 24vw, 7rem);
+    .kalp-atis-cizgisi {
+        width: clamp(160px, 56vw, 230px);
+    }
+
+    .tekerlekli-sandalye-isareti,
+    .koruyucu-kalkan-isareti {
+        width: clamp(70px, 22vw, 110px);
     }
 }
 
@@ -246,7 +327,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .kalp-isareti,
+    .kalp-atis-cizgisi,
     .sol-saglik-figuru {
         animation: none;
     }
