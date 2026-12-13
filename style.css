@@ -153,6 +153,62 @@ main {
     animation: saglikFiguruHareketi 3s ease-in-out infinite;
 }
 
+.site-footer {
+    padding: 32px clamp(24px, 5vw, 72px);
+    color: #ffffff;
+    background-color: #0c5c5c;
+}
+
+.footer-icerik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-bilgi h2 {
+    margin-bottom: 6px;
+    font-size: 1.25rem;
+}
+
+.footer-bilgi p {
+    color: #d9f0ee;
+    line-height: 1.6;
+}
+
+.footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-menu a {
+    padding: 8px 12px;
+    color: #ffffff;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+}
+
+.footer-menu a:hover,
+.footer-menu a:focus-visible {
+    color: #0c5c5c;
+    background-color: #ffffff;
+}
+
+.footer-telif {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    padding-top: 16px;
+    color: #d9f0ee;
+    font-size: 0.85rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
 .stetoskop-isareti {
     width: clamp(90px, 18vw, 150px);
     height: auto;
@@ -283,6 +339,11 @@ main {
     .sol-saglik-figuru {
         width: 100%;
         padding: 24px;
+    }
+
+    .footer-icerik {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .stetoskop-isareti {
